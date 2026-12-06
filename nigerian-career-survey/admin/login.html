@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin sign in | Nigerian Career Survey</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/admin-login.js" defer></script>
+</head>
+<body class="admin-page">
+  <main class="auth-shell">
+    <a class="brand auth-brand" href="../index.html"><span class="brand-mark">NCS</span><span>Nigerian Career Survey</span></a>
+    <section class="auth-card">
+      <p class="eyebrow">RESTRICTED ACCESS</p>
+      <h1>Admin sign in</h1>
+      <p class="muted-copy">Sign in with an administrator account authorised for this survey.</p>
+      <form id="admin-login-form" class="survey-form">
+        <label class="field" for="admin-email">Email address<input id="admin-email" name="email" type="email" autocomplete="username" required></label>
+        <label class="field" for="admin-password">Password<input id="admin-password" name="password" type="password" autocomplete="current-password" required></label>
+        <div id="login-message" class="message" role="status" aria-live="polite"></div>
+        <button class="button button-primary" id="login-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <a class="back-link" href="../index.html">← Back to registration</a>
+    </section>
+    <p class="auth-footnote">Nigerian Career Survey · Administration</p>
+  </main>
+</body>
+</html>

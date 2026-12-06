@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Take part in the Nigerian Career Survey."
+    />
+    <title>Nigerian Career Survey | Registration</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/registration.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="form-panel">
+        <header class="site-header">
+          <a
+            class="brand"
+            href="index.html"
+            aria-label="Nigerian Career Survey home"
+            ><span class="brand-mark">NCS</span
+            ><span>Nigerian Career Survey</span></a
+          >
+          <a class="quiet-link" href="admin/login.html">Admin</a>
+        </header>
+        <div class="intro">
+          <p class="eyebrow">YOUR VOICE MATTERS</p>
+          <h1>Help us understand careers in Nigeria.</h1>
+          <p class="intro-copy">
+            Share a few details about your background and employment experience.
+            Your response will contribute to a better understanding of career
+            realities across Nigeria.
+          </p>
+        </div>
+        <form id="registration-form" class="survey-form">
+          <div class="form-grid">
+            <label class="field field-wide" for="name"
+              > <p>Full name <span>*</span></p>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                maxlength="150"
+                required
+            /></label>
+            <label class="field" for="email"
+              > <p>Email address <span>*</span></p>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+            /></label>
+            <label class="field" for="gender"
+              ><p>Gender <span>*</span></p>
+              <select id="gender" name="gender" required>
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+              </select></label
+            >
+            <label class="field" for="age"
+              ><p>Age <span>*</span></p>
+              <input
+                id="age"
+                name="age"
+                type="number"
+                min="15"
+                max="100"
+                step="1"
+                required
+            /></label>
+            <label class="field" for="region"
+              ><p>Region <span>*</span></p>
+              <select id="region" name="region" required>
+                <option value="">Select region</option>
+                <option>North Central</option>
+                <option>North East</option>
+                <option>North West</option>
+                <option>South East</option>
+                <option>South South</option>
+                <option>South West</option>
+              </select></label
+            >
+            <label class="field" for="marital-status"
+              ><p>Marital status <span>*</span></p>
+              <select id="marital-status" name="marital_status" required>
+                <option value="">Select status</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+                <option>Separated</option>
+              </select></label
+            >
+            <label class="field" for="occupation"
+              ><p>Occupation <span>*</span></p>
+              <input
+                id="occupation"
+                name="occupation"
+                type="text"
+                maxlength="150"
+                placeholder="e.g. Student, Teacher, Software Developer"
+                required
+            /></label>
+            <label class="field" for="employment-status"
+              ><p>Employment status <span>*</span></p>
+              <select id="employment-status" name="employment_status" required>
+                <option value="">Select status</option>
+                <option>Employed</option>
+                <option>Unemployed</option>
+              </select></label
+            >
+            <label class="field field-wide" for="social-media"
+              ><p>Social media handle <small>(Optional)</small></p>
+              <input
+                id="social-media"
+                name="social_media"
+                type="text"
+                maxlength="150"
+                placeholder="e.g. @yourusername"
+            /></label>
+            <label
+              class="field field-wide"
+              id="salary-field"
+              for="current-salary"
+              hidden
+              ><p>Current monthly salary (₦) <span>*</span></p>
+              <input
+                id="current-salary"
+                name="current_salary"
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="Enter amount in naira"
+            /></label>
+          </div>
+          <p class="privacy-note">
+            Please provide accurate information. Your details will be used for
+            the purposes of this survey.
+          </p>
+          <div
+            id="form-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <button
+            class="button button-primary submit-button"
+            id="submit-button"
+            type="submit"
+          >
+            Submit response <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <footer class="page-footer">
+          <span>© <span id="current-year"></span> Nigerian Career Survey</span
+          ><span>Thank you for contributing.</span>
+        </footer>
+      </section>
+      <aside class="visual-panel" aria-label="Survey introduction">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-content">
+          <span class="visual-kicker">CAREER. PEOPLE. POSSIBILITY.</span>
+          <h2>Every career story adds a piece to the bigger picture.</h2>
+          <p>
+            Help build a clearer picture of employment, opportunity and
+            professional growth in Nigeria.
+          </p>
+          <div class="visual-stat">
+            <strong>01</strong
+            ><span>One response can contribute to a wider understanding.</span>
+          </div>
+        </div>
+        <div class="visual-bottom">
+          NIGERIAN CAREER SURVEY <span>•</span> REGISTRATION
+        </div>
+      </aside>
+    </main>
+
+
+    <div class="success-modal" id="success-modal" aria-hidden="true">
+  <div class="modal-overlay"></div>
+
+  <div
+    class="success-modal-content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="success-title"
+  >
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M5 12.5L10 17L19 7"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+
+    <h2 id="success-title">Response submitted!</h2>
+
+    <p>
+      Your response has been successfully recorded.
+      Thank you for contributing to the Nigerian Career Survey.
+    </p>
+
+    <button type="button" class="button button-primary" id="close-modal">
+      Continue
+    </button>
+  </div>
+</div>
+  </body>
+</html>
