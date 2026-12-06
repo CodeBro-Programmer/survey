@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      window.location.replace('login.html');
+      window.location.replace('../admin/login.html');
     });
 
   // Refresh records
@@ -480,3 +480,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 
+
+
+
+
+logout-button
