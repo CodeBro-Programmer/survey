@@ -1,10 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('registration-form');
-  const employment = document.getElementById('employment-status');
-  const salaryField = document.getElementById('salary-field');
-  const salaryInput = document.getElementById('current-salary');
   const message = document.getElementById('form-message');
   const submitButton = document.getElementById('submit-button');
+
+  const topicCheckboxes = document.querySelectorAll(
+    'input[name="interested_topics"]'
+  );
+
+  const topicCount = document.getElementById('topic-count');
 
   const successModal = document.getElementById('success-modal');
   const closeModal = document.getElementById('close-modal');
@@ -13,18 +16,26 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('current-year').textContent =
     new Date().getFullYear();
 
-  // Prevent duplicate submissions
   let isSubmitting = false;
 
-  // Employment status and salary field
-  employment.addEventListener('change', () => {
-    const employed = employment.value === 'Employed';
+  // Update selected topic count
+  const updateTopicCount = () => {
+    const selectedCount = document.querySelectorAll(
+      'input[name="interested_topics"]:checked'
+    ).length;
 
-    salaryField.hidden = !employed;
-    salaryInput.required = employed;
+    topicCount.textContent =
+      `${selectedCount} of 3 minimum selected`;
 
-    if (!employed) salaryInput.value = '';
+    topicCount.style.color =
+      selectedCount >= 3 ? 'var(--green)' : 'var(--muted)';
+  };
+
+  topicCheckboxes.forEach((checkbox) => {
+    checkbox.addEventListener('change', updateTopicCount);
   });
+
+  updateTopicCount();
 
   // Close success modal
   const hideSuccessModal = () => {
@@ -49,46 +60,54 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    // Stop if another submission is already processing
     if (isSubmitting) return;
-
-    isSubmitting = true;
 
     message.textContent = '';
     message.className = 'message';
+
+    const data = new FormData(form);
+    const interestedTopics = data.getAll('interested_topics');
+
+    // Require at least three selected topics
+    if (interestedTopics.length < 3) {
+      message.textContent =
+        'Please select at least 3 topics that interest you.';
+
+      document.querySelector(
+        'input[name="interested_topics"]'
+      ).focus();
+
+      return;
+    }
+
+    isSubmitting = true;
 
     submitButton.disabled = true;
     submitButton.textContent = 'Submitting…';
 
     try {
-      const data = new FormData(form);
-      const employmentStatus = data.get('employment_status');
-
       const payload = {
         name: String(data.get('name')).trim(),
-        email: String(data.get('email')).trim().toLowerCase(),
-        gender: data.get('gender'),
-        age: Number(data.get('age')),
-        region: data.get('region'),
-        marital_status: data.get('marital_status'),
-        occupation: String(data.get('occupation')).trim(),
-        social_media:
-          String(data.get('social_media') || '').trim() || null,
-        employment_status: employmentStatus,
-        current_salary:
-          employmentStatus === 'Employed'
-            ? Number(data.get('current_salary'))
-            : null
-      };
 
-      // Validate salary
-      if (
-        employmentStatus === 'Employed' &&
-        (!Number.isFinite(payload.current_salary) ||
-          payload.current_salary < 0)
-      ) {
-        throw new Error('Enter a valid current monthly salary.');
-      }
+        email: String(data.get('email'))
+          .trim()
+          .toLowerCase(),
+
+        gender: data.get('gender'),
+
+        age: Number(data.get('age')),
+
+        state: data.get('state'),
+
+        occupation: String(data.get('occupation')).trim(),
+
+        current_salary_range: data.get('current_salary_range'),
+
+        interested_topics: interestedTopics,
+
+        social_media:
+          String(data.get('social_media') || '').trim() || null
+      };
 
       // Get Supabase client
       const client = window.getSupabaseClient();
@@ -100,11 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (error) throw error;
 
-      // Reset form after successful submission
+      // Reset form
       form.reset();
-
-      salaryField.hidden = true;
-      salaryInput.required = false;
+      updateTopicCount();
 
       // Display success modal
       successModal.classList.add('active');
@@ -130,3 +147,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+

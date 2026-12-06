@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  // Escape HTML to prevent injected content from being rendered
   function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, (character) => ({
       '&': '&amp;',
@@ -30,45 +31,88 @@ document.addEventListener('DOMContentLoaded', async () => {
     })[character]);
   }
 
-  function money(value) {
-    if (value === null || value === undefined || value === '') {
-      return '—';
+  // Format income range
+  function formatIncomeRange(value) {
+    const ranges = {
+      '0-200000': '₦0 – ₦200,000',
+      '200000-500000': '₦200,000 – ₦500,000',
+      '500000-1000000': '₦500,000 – ₦1,000,000',
+      '1000000+': '₦1,000,000 and above'
+    };
+
+    return ranges[value] || value || '—';
+  }
+
+  // Format selected topics as readable comma-separated text
+  function formatTopics(value) {
+    if (!value) return '—';
+
+    let topics = value;
+
+    // Handle JSON strings
+    if (typeof topics === 'string') {
+      try {
+        const parsed = JSON.parse(topics);
+
+        if (Array.isArray(parsed)) {
+          topics = parsed;
+        }
+      } catch {
+        // Keep the original value if it isn't JSON
+      }
     }
 
-    return new Intl.NumberFormat('en-NG', {
-      style: 'currency',
-      currency: 'NGN',
-      maximumFractionDigits: 2
-    }).format(Number(value));
+    // Ensure the value is an array
+    if (!Array.isArray(topics)) {
+      topics = [topics];
+    }
+
+    return topics
+      .filter(topic => topic && String(topic).trim())
+      .map(topic => String(topic).trim())
+      .join(', ') || '—';
   }
 
+  // Format submission date
   function dateLabel(value) {
-    return value
-      ? new Date(value).toLocaleString('en-NG', {
-          dateStyle: 'medium',
-          timeStyle: 'short'
-        })
-      : '—';
+    if (!value) return '—';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return '—';
+
+    return date.toLocaleString('en-NG', {
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    });
   }
 
+  // Render records
   function render(records) {
     document.getElementById('total-count').textContent =
       records.length.toLocaleString();
 
-    document.getElementById('employed-count').textContent =
-      records.filter(record => record.employment_status === 'Employed')
-        .length.toLocaleString();
+    document.getElementById('female-count').textContent =
+      records.filter(record =>
+        String(record.gender).toLowerCase() === 'female'
+      ).length.toLocaleString();
 
-    document.getElementById('unemployed-count').textContent =
-      records.filter(record => record.employment_status === 'Unemployed')
-        .length.toLocaleString();
+    document.getElementById('male-count').textContent =
+      records.filter(record =>
+        String(record.gender).toLowerCase() === 'male'
+      ).length.toLocaleString();
 
     document.getElementById('records-caption').textContent =
       `${records.length} ${records.length === 1 ? 'record' : 'records'} shown`;
 
     if (!records.length) {
-      body.innerHTML =
-        '<tr><td colspan="11" class="empty-state">No matching submissions found.</td></tr>';
+      body.innerHTML = `
+        <tr>
+          <td colspan="10" class="empty-state">
+            No matching submissions found.
+          </td>
+        </tr>
+      `;
 
       mobileRecords.innerHTML =
         '<p class="empty-state">No matching submissions found.</p>';
@@ -76,31 +120,37 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
+    // Desktop table
     body.innerHTML = records.map(record => `
       <tr>
         <td>${escapeHTML(record.name)}</td>
         <td>${escapeHTML(record.email)}</td>
         <td>${escapeHTML(record.gender)}</td>
         <td>${escapeHTML(record.age)}</td>
-        <td>${escapeHTML(record.region)}</td>
-        <td>${escapeHTML(record.marital_status)}</td>
+        <td>${escapeHTML(record.state)}</td>
         <td>${escapeHTML(record.occupation)}</td>
-        <td>${escapeHTML(record.employment_status)}</td>
-        <td>${escapeHTML(money(record.current_salary))}</td>
-        <td>${escapeHTML(record.social_media || '—')}</td>
+        <td>${escapeHTML(formatIncomeRange(record.current_salary_range))}</td>
+        <td>${escapeHTML(formatTopics(record.interested_topics))}</td>
+        <td>
+          ${
+            record.social_media
+              ? `<a href="${escapeHTML(record.social_media)}" target="_blank" rel="noopener noreferrer">View profile</a>`
+              : '—'
+          }
+        </td>
         <td>${escapeHTML(dateLabel(record.created_at))}</td>
       </tr>
     `).join('');
 
+    // Mobile records
     const fields = [
       ['Email', 'email'],
       ['Gender', 'gender'],
       ['Age', 'age'],
-      ['Region', 'region'],
-      ['Marital status', 'marital_status'],
+      ['State', 'state'],
       ['Occupation', 'occupation'],
-      ['Employment', 'employment_status'],
-      ['Monthly salary', 'current_salary'],
+      ['Monthly income range', 'current_salary_range'],
+      ['Topics of interest', 'interested_topics'],
       ['Social media', 'social_media'],
       ['Submitted', 'created_at']
     ];
@@ -108,19 +158,37 @@ document.addEventListener('DOMContentLoaded', async () => {
     mobileRecords.innerHTML = records.map(record => `
       <article class="mobile-record">
         <h3>${escapeHTML(record.name)}</h3>
+
         <dl>
           ${fields.map(([label, key]) => {
-            const value =
-              key === 'current_salary'
-                ? money(record[key])
-                : key === 'created_at'
-                  ? dateLabel(record[key])
-                  : (record[key] ?? '—');
+            let value;
+
+            if (key === 'current_salary_range') {
+              value = formatIncomeRange(record[key]);
+            } else if (key === 'interested_topics') {
+              value = formatTopics(record[key]);
+            } else if (key === 'created_at') {
+              value = dateLabel(record[key]);
+            } else {
+              value = record[key] || '—';
+            }
+
+            if (key === 'social_media' && record[key]) {
+              value = `
+                <a href="${escapeHTML(record[key])}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  View profile
+                </a>
+              `;
+            } else {
+              value = escapeHTML(value);
+            }
 
             return `
               <div>
                 <dt>${label}</dt>
-                <dd>${escapeHTML(value)}</dd>
+                <dd>${value}</dd>
               </div>
             `;
           }).join('')}
@@ -129,11 +197,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     `).join('');
   }
 
+  // Load records from Supabase
   async function loadRecords() {
     showMessage('');
 
-    body.innerHTML =
-      '<tr><td colspan="11" class="empty-state">Loading records…</td></tr>';
+    body.innerHTML = `
+      <tr>
+        <td colspan="10" class="empty-state">Loading records…</td>
+      </tr>
+    `;
 
     try {
       const { data, error } = await client
@@ -142,9 +214,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-
-
-      console.log(data);
 
       allRecords = data || [];
 
@@ -155,43 +224,56 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       showMessage(error.message || 'Could not load records.');
 
-      body.innerHTML =
-        '<tr><td colspan="11" class="empty-state">Unable to load records.</td></tr>';
+      body.innerHTML = `
+        <tr>
+          <td colspan="10" class="empty-state">
+            Unable to load records.
+          </td>
+        </tr>
+      `;
 
       mobileRecords.innerHTML =
         '<p class="empty-state">Unable to load records.</p>';
     }
   }
 
+  // Search records
   function applySearch() {
     const term = search.value.trim().toLowerCase();
 
-    const filtered = allRecords.filter(record =>
-      [
+    const filtered = allRecords.filter(record => {
+      const searchableValues = [
         record.name,
         record.email,
+        record.gender,
+        record.age,
+        record.state,
         record.occupation,
-        record.region,
-        record.employment_status
-      ].some(value =>
+        formatIncomeRange(record.current_salary_range),
+        formatTopics(record.interested_topics),
+        record.social_media
+      ];
+
+      return searchableValues.some(value =>
         String(value ?? '').toLowerCase().includes(term)
-      )
-    );
+      );
+    });
 
     render(filtered);
   }
 
   // Logout
-  document.getElementById('logout-button').addEventListener('click', async () => {
-    const { error } = await client.auth.signOut();
+  document.getElementById('logout-button')
+    .addEventListener('click', async () => {
+      const { error } = await client.auth.signOut();
 
-    if (error) {
-      showMessage(error.message);
-      return;
-    }
+      if (error) {
+        showMessage(error.message);
+        return;
+      }
 
-    window.location.replace('login.html');
-  });
+      window.location.replace('login.html');
+    });
 
   // Refresh records
   document.getElementById('refresh-button')
@@ -201,141 +283,139 @@ document.addEventListener('DOMContentLoaded', async () => {
   search.addEventListener('input', applySearch);
 
   // Export PDF
-  document.getElementById('export-pdf-button').addEventListener('click', () => {
-    if (!allRecords.length) {
-      showMessage('There are no records to export.');
-      return;
-    }
-
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-      showMessage('The PDF library could not load. Check your internet connection and refresh.');
-      return;
-    }
-
-    const { jsPDF } = window.jspdf;
-
-    const doc = new jsPDF({
-      orientation: 'landscape',
-      unit: 'mm',
-      format: 'a3'
-    });
-
-    const rows = allRecords.map((record, index) => [
-      index + 1,
-      record.name,
-      record.email,
-      record.gender,
-      record.age,
-      record.region,
-      record.marital_status,
-      record.occupation,
-      record.employment_status,
-      record.current_salary === null
-        ? '—'
-        : money(record.current_salary),
-      record.social_media || '—',
-      dateLabel(record.created_at)
-    ]);
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(17);
-
-    doc.text('Nigerian Career Survey', 14, 16);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-
-    doc.text(
-      `Registration responses  |  ${allRecords.length} records  |  Exported ${new Date().toLocaleString('en-NG')}`,
-      14,
-      23
-    );
-
-    doc.autoTable({
-      startY: 30,
-
-      head: [[
-        'S/N',
-        'Name',
-        'Email',
-        'Gender',
-        'Age',
-        'Region',
-        'Marital status',
-        'Occupation',
-        'Employment',
-        'Monthly salary',
-        'Social media',
-        'Date submitted'
-      ]],
-
-      body: rows,
-
-      theme: 'grid',
-
-      margin: {
-        top: 30,
-        right: 10,
-        bottom: 15,
-        left: 10
-      },
-
-      styles: {
-        font: 'helvetica',
-        fontSize: 7,
-        cellPadding: 2.3,
-        overflow: 'linebreak',
-        valign: 'middle',
-        lineColor: [222, 228, 237],
-        lineWidth: 0.15
-      },
-
-      headStyles: {
-        fillColor: [20, 36, 61],
-        textColor: [255, 255, 255],
-        fontStyle: 'bold',
-        fontSize: 7.2
-      },
-
-      alternateRowStyles: {
-        fillColor: [245, 247, 251]
-      },
-
-      columnStyles: {
-        0: { cellWidth: 10 },
-        1: { cellWidth: 30 },
-        2: { cellWidth: 39 },
-        3: { cellWidth: 14 },
-        4: { cellWidth: 10 },
-        5: { cellWidth: 20 },
-        6: { cellWidth: 23 },
-        7: { cellWidth: 32 },
-        8: { cellWidth: 22 },
-        9: { cellWidth: 25 },
-        10: { cellWidth: 25 },
-        11: { cellWidth: 32 }
-      },
-
-      didDrawPage: () => {
-        const pageCount = doc.internal.getNumberOfPages();
-
-        doc.setFontSize(8);
-        doc.setTextColor(120);
-
-        doc.text(
-          `Nigerian Career Survey  •  Page ${doc.internal.getCurrentPageInfo().pageNumber} of ${pageCount}`,
-          14,
-          doc.internal.pageSize.getHeight() - 7
-        );
+  document.getElementById('export-pdf-button')
+    .addEventListener('click', () => {
+      if (!allRecords.length) {
+        showMessage('There are no records to export.');
+        return;
       }
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showMessage(
+          'The PDF library could not load. Check your internet connection and refresh.'
+        );
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+
+      const doc = new jsPDF({
+        orientation: 'landscape',
+        unit: 'mm',
+        format: 'a3'
+      });
+
+      const rows = allRecords.map((record, index) => [
+        index + 1,
+        record.name || '—',
+        record.email || '—',
+        record.gender || '—',
+        record.age ?? '—',
+        record.state || '—',
+        record.occupation || '—',
+        formatIncomeRange(record.current_salary_range),
+        formatTopics(record.interested_topics),
+        record.social_media || '—',
+        dateLabel(record.created_at)
+      ]);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(17);
+
+      doc.text('Nigerian Career Survey', 14, 16);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+
+      doc.text(
+        `Registration responses | ${allRecords.length} records | Exported ${new Date().toLocaleString('en-NG')}`,
+        14,
+        23
+      );
+
+      doc.autoTable({
+        startY: 30,
+
+        head: [[
+          'S/N',
+          'Name',
+          'Email',
+          'Gender',
+          'Age',
+          'State',
+          'Occupation',
+          'Monthly income range',
+          'Topics of interest',
+          'Social media',
+          'Date submitted'
+        ]],
+
+        body: rows,
+
+        theme: 'grid',
+
+        margin: {
+          top: 30,
+          right: 10,
+          bottom: 15,
+          left: 10
+        },
+
+        styles: {
+          font: 'helvetica',
+          fontSize: 7,
+          cellPadding: 2.3,
+          overflow: 'linebreak',
+          valign: 'middle',
+          lineColor: [222, 228, 237],
+          lineWidth: 0.15
+        },
+
+        headStyles: {
+          fillColor: [20, 36, 61],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          fontSize: 7.2
+        },
+
+        alternateRowStyles: {
+          fillColor: [245, 247, 251]
+        },
+
+        columnStyles: {
+          0: { cellWidth: 10 },
+          1: { cellWidth: 30 },
+          2: { cellWidth: 39 },
+          3: { cellWidth: 14 },
+          4: { cellWidth: 10 },
+          5: { cellWidth: 20 },
+          6: { cellWidth: 32 },
+          7: { cellWidth: 29 },
+          8: { cellWidth: 45 },
+          9: { cellWidth: 25 },
+          10: { cellWidth: 32 }
+        },
+
+        didDrawPage: () => {
+          const pageCount = doc.internal.getNumberOfPages();
+
+          doc.setFontSize(8);
+          doc.setTextColor(120);
+
+          doc.text(
+            `Nigerian Career Survey | Page ${doc.internal.getCurrentPageInfo().pageNumber} of ${pageCount}`,
+            14,
+            doc.internal.pageSize.getHeight() - 7
+          );
+        }
+      });
+
+      doc.save(
+        `nigerian-career-survey-${new Date().toISOString().slice(0, 10)}.pdf`
+      );
+
+      showMessage('PDF export generated.', true);
     });
-
-    doc.save(
-      `nigerian-career-survey-${new Date().toISOString().slice(0, 10)}.pdf`
-    );
-
-    showMessage('PDF export generated.', true);
-  });
 
   // =========================================
   // ADMIN AUTHENTICATION AND AUTHORIZATION
@@ -355,8 +435,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    // Check the authenticated user's email against the admin table.
-    // The admin table ID is independently generated, so we do not compare IDs.
+    // Check authenticated user's email against admin table
     const { data: admin, error: adminError } = await client
       .from('nigerian_career_registration_admin')
       .select('id, email')
@@ -373,11 +452,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    // Display the authenticated administrator's email
+    // Display administrator email
     document.getElementById('admin-email-label').textContent =
       session.user.email;
 
-    // Load survey submissions only after authorization succeeds
+    // Load records after authorization succeeds
     await loadRecords();
 
   } catch (error) {
@@ -387,10 +466,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       error.message || 'Unable to verify administrator access.'
     );
 
-    body.innerHTML =
-      '<tr><td colspan="11" class="empty-state">Administrator verification failed.</td></tr>';
+    body.innerHTML = `
+      <tr>
+        <td colspan="10" class="empty-state">
+          Administrator verification failed.
+        </td>
+      </tr>
+    `;
 
     mobileRecords.innerHTML =
       '<p class="empty-state">Administrator verification failed.</p>';
   }
 });
+
+

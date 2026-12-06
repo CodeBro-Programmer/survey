@@ -8,7 +8,9 @@
       content="Take part in the Nigerian Career Survey."
     />
     <title>Nigerian Career Survey | Registration</title>
+
     <link rel="stylesheet" href="css/styles.css" />
+
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
       defer
@@ -16,6 +18,7 @@
     <script src="js/config.js" defer></script>
     <script src="js/registration.js" defer></script>
   </head>
+
   <body>
     <main class="page-shell">
       <section class="form-panel">
@@ -24,137 +27,333 @@
             class="brand"
             href="index.html"
             aria-label="Nigerian Career Survey home"
-            ><span class="brand-mark">NCS</span
-            ><span>Nigerian Career Survey</span></a
           >
+            <span class="brand-mark">NCS</span>
+            <span>Nigerian Career Survey</span>
+          </a>
+
           <a class="quiet-link" href="admin/login.html">Admin</a>
         </header>
+
         <div class="intro">
           <p class="eyebrow">YOUR VOICE MATTERS</p>
+
           <h1>Help us understand careers in Nigeria.</h1>
+
           <p class="intro-copy">
-            Share a few details about your background and employment experience.
+            Share a few details about your background, income and interests.
             Your response will contribute to a better understanding of career
-            realities across Nigeria.
+            realities and opportunities across Nigeria.
           </p>
         </div>
+
         <form id="registration-form" class="survey-form">
           <div class="form-grid">
-            <label class="field field-wide" for="name"
-              > <p>Full name <span>*</span></p>
+
+            <!-- Name -->
+            <label class="field field-wide" for="name">
+              <p>Name <span>*</span></p>
               <input
                 id="name"
                 name="name"
                 type="text"
                 autocomplete="name"
                 maxlength="150"
+                placeholder="Enter your full name"
                 required
-            /></label>
-            <label class="field" for="email"
-              > <p>Email address <span>*</span></p>
+              />
+            </label>
+
+            <!-- Email -->
+            <label class="field" for="email">
+              <p>Email address <span>*</span></p>
               <input
                 id="email"
                 name="email"
                 type="email"
                 autocomplete="email"
                 maxlength="254"
+                placeholder="you@example.com"
                 required
-            /></label>
-            <label class="field" for="gender"
-              ><p>Gender <span>*</span></p>
+              />
+            </label>
+
+            <!-- Gender -->
+            <label class="field" for="gender">
+              <p>Gender <span>*</span></p>
               <select id="gender" name="gender" required>
                 <option value="">Select gender</option>
                 <option>Male</option>
                 <option>Female</option>
-              </select></label
-            >
-            <label class="field" for="age"
-              ><p>Age <span>*</span></p>
-              <input
-                id="age"
-                name="age"
-                type="number"
-                min="15"
-                max="100"
-                step="1"
+              </select>
+            </label>
+
+<!-- Age -->
+<label class="field" for="age">
+  <p>Age <span>*</span></p>
+  <input
+    id="age"
+    name="age"
+    type="number"
+    min="15"
+    max="100"
+    step="1"
+    placeholder="Enter your age"
+    required
+  />
+</label>
+
+<!-- State -->
+<label class="field" for="state">
+  <p>State of residence <span>*</span></p>
+  <select id="state" name="state" required>
+    <option value="">Select your state</option>
+    <option value="Abia State">Abia State</option>
+    <option value="Adamawa State">Adamawa State</option>
+    <option value="Akwa Ibom State">Akwa Ibom State</option>
+    <option value="Anambra State">Anambra State</option>
+    <option value="Bauchi State">Bauchi State</option>
+    <option value="Bayelsa State">Bayelsa State</option>
+    <option value="Benue State">Benue State</option>
+    <option value="Borno State">Borno State</option>
+    <option value="Cross River State">Cross River State</option>
+    <option value="Delta State">Delta State</option>
+    <option value="Ebonyi State">Ebonyi State</option>
+    <option value="Edo State">Edo State</option>
+    <option value="Ekiti State">Ekiti State</option>
+    <option value="Enugu State">Enugu State</option>
+    <option value="Gombe State">Gombe State</option>
+    <option value="Imo State">Imo State</option>
+    <option value="Jigawa State">Jigawa State</option>
+    <option value="Kaduna State">Kaduna State</option>
+    <option value="Kano State">Kano State</option>
+    <option value="Katsina State">Katsina State</option>
+    <option value="Kebbi State">Kebbi State</option>
+    <option value="Kogi State">Kogi State</option>
+    <option value="Kwara State">Kwara State</option>
+    <option value="Lagos State">Lagos State</option>
+    <option value="Nasarawa State">Nasarawa State</option>
+    <option value="Niger State">Niger State</option>
+    <option value="Ogun State">Ogun State</option>
+    <option value="Ondo State">Ondo State</option>
+    <option value="Osun State">Osun State</option>
+    <option value="Oyo State">Oyo State</option>
+    <option value="Plateau State">Plateau State</option>
+    <option value="Rivers State">Rivers State</option>
+    <option value="Sokoto State">Sokoto State</option>
+    <option value="Taraba State">Taraba State</option>
+    <option value="Yobe State">Yobe State</option>
+    <option value="Zamfara State">Zamfara State</option>
+    <option value="Federal Capital Territory (FCT)">Federal Capital Territory (FCT)</option>
+  </select>
+</label>
+
+<!-- Occupation -->
+            <label class="field field-wide" for="occupation">
+              <p>Occupation <span>*</span></p>
+              <select id="occupation" name="occupation" required>
+                <option value="">Select your occupation</option>
+
+                <optgroup label="Education">
+                  <option>Student</option>
+                  <option>Teacher</option>
+                  <option>Lecturer</option>
+                  <option>Academic Researcher</option>
+                  <option>Education Administrator</option>
+                </optgroup>
+
+                <optgroup label="Technology">
+                  <option>Software Developer</option>
+                  <option>Web Developer</option>
+                  <option>Mobile App Developer</option>
+                  <option>IT Professional</option>
+                  <option>Data Analyst</option>
+                  <option>Cybersecurity Professional</option>
+                  <option>UI/UX Designer</option>
+                  <option>Product Manager</option>
+                  <option>Digital Marketer</option>
+                  <option>Graphic Designer</option>
+                  <option>Content Creator</option>
+                </optgroup>
+
+                <optgroup label="Business and Finance">
+                  <option>Business Owner</option>
+                  <option>Entrepreneur</option>
+                  <option>Trader</option>
+                  <option>Accountant</option>
+                  <option>Banker</option>
+                  <option>Financial Analyst</option>
+                  <option>Investment Professional</option>
+                  <option>Business Consultant</option>
+                  <option>Sales Representative</option>
+                  <option>Marketing Professional</option>
+                </optgroup>
+
+                <optgroup label="Healthcare">
+                  <option>Doctor</option>
+                  <option>Nurse</option>
+                  <option>Pharmacist</option>
+                  <option>Medical Laboratory Scientist</option>
+                  <option>Healthcare Administrator</option>
+                  <option>Other Healthcare Professional</option>
+                </optgroup>
+
+                <optgroup label="Engineering and Technical">
+                  <option>Mechanical Engineer</option>
+                  <option>Electrical Engineer</option>
+                  <option>Civil Engineer</option>
+                  <option>Other Engineer</option>
+                  <option>Technician</option>
+                  <option>Architect</option>
+                  <option>Quantity Surveyor</option>
+                </optgroup>
+
+                <optgroup label="Public and Professional Services">
+                  <option>Civil Servant</option>
+                  <option>Lawyer</option>
+                  <option>Account Manager</option>
+                  <option>Human Resources Professional</option>
+                  <option>Administrator</option>
+                  <option>Police Officer</option>
+                  <option>Military Personnel</option>
+                  <option>Public Relations Professional</option>
+                </optgroup>
+
+                <optgroup label="Creative and Media">
+                  <option>Writer</option>
+                  <option>Journalist</option>
+                  <option>Photographer</option>
+                  <option>Videographer</option>
+                  <option>Musician</option>
+                  <option>Artist</option>
+                  <option>Media Professional</option>
+                </optgroup>
+
+                <optgroup label="Other">
+                  <option>Farmer</option>
+                  <option>Artisan</option>
+                  <option>Driver</option>
+                  <option>Consultant</option>
+                  <option>Self-employed</option>
+                  <option>Retired</option>
+                  <option>Other</option>
+                </optgroup>
+              </select>
+            </label>
+
+            <!-- Monthly income -->
+            <label class="field field-wide" for="current-salary">
+              <p>Current monthly income <span>*</span></p>
+              <select
+                id="current-salary"
+                name="current_salary_range"
                 required
-            /></label>
-            <label class="field" for="region"
-              ><p>Region <span>*</span></p>
-              <select id="region" name="region" required>
-                <option value="">Select region</option>
-                <option>North Central</option>
-                <option>North East</option>
-                <option>North West</option>
-                <option>South East</option>
-                <option>South South</option>
-                <option>South West</option>
-              </select></label
-            >
-            <label class="field" for="marital-status"
-              ><p>Marital status <span>*</span></p>
-              <select id="marital-status" name="marital_status" required>
-                <option value="">Select status</option>
-                <option>Single</option>
-                <option>Married</option>
-                <option>Divorced</option>
-                <option>Widowed</option>
-                <option>Separated</option>
-              </select></label
-            >
-            <label class="field" for="occupation"
-              ><p>Occupation <span>*</span></p>
-              <input
-                id="occupation"
-                name="occupation"
-                type="text"
-                maxlength="150"
-                placeholder="e.g. Student, Teacher, Software Developer"
-                required
-            /></label>
-            <label class="field" for="employment-status"
-              ><p>Employment status <span>*</span></p>
-              <select id="employment-status" name="employment_status" required>
-                <option value="">Select status</option>
-                <option>Employed</option>
-                <option>Unemployed</option>
-              </select></label
-            >
-            <label class="field field-wide" for="social-media"
-              ><p>Social media handle <small>(Optional)</small></p>
+              >
+                <option value="">Select your income range</option>
+                <option value="0-200000">₦0 – ₦200,000</option>
+                <option value="200000-500000">₦200,000 – ₦500,000</option>
+                <option value="500000-1000000">₦500,000 – ₦1,000,000</option>
+                <option value="1000000+">₦1,000,000 and above</option>
+              </select>
+            </label>
+
+            <!-- Topics of interest -->
+            <fieldset class="field field-wide topic-field">
+              <legend>Which topics are you most interested in? <span>*</span></legend>
+
+              <p class="topic-description">
+                Select at least 3 topics that interest you.
+              </p>
+
+              <div class="topic-options" id="topic-options">
+
+                <label class="topic-option">
+                  <input
+                    type="checkbox"
+                    name="interested_topics"
+                    value="Investment and Finance"
+                  />
+                  <span>Investment and Finance</span>
+                </label>
+
+                <label class="topic-option">
+                  <input
+                    type="checkbox"
+                    name="interested_topics"
+                    value="Technology and Artificial Intelligence"
+                  />
+                  <span>Technology and Artificial Intelligence</span>
+                </label>
+
+                <label class="topic-option">
+                  <input
+                    type="checkbox"
+                    name="interested_topics"
+                    value="Cryptocurrency and Blockchain"
+                  />
+                  <span>Cryptocurrency and Blockchain</span>
+                </label>
+
+                <label class="topic-option">
+                  <input
+                    type="checkbox"
+                    name="interested_topics"
+                    value="Online Income"
+                  />
+                  <span>Online Income</span>
+                </label>
+
+                <label class="topic-option">
+                  <input
+                    type="checkbox"
+                    name="interested_topics"
+                    value="Education and Learning"
+                  />
+                  <span>Education and Learning</span>
+                </label>
+
+                <label class="topic-option">
+                  <input
+                    type="checkbox"
+                    name="interested_topics"
+                    value="Trade"
+                  />
+                  <span>Trade</span>
+                </label>
+
+              </div>
+
+              <small class="topic-count" id="topic-count">
+                0 of 3 minimum selected
+              </small>
+            </fieldset>
+
+            <!-- Social media -->
+            <label class="field field-wide" for="social-media">
+              <p>Social media profile link <small>(Optional)</small></p>
               <input
                 id="social-media"
                 name="social_media"
-                type="text"
-                maxlength="150"
-                placeholder="e.g. @yourusername"
-            /></label>
-            <label
-              class="field field-wide"
-              id="salary-field"
-              for="current-salary"
-              hidden
-              ><p>Current monthly salary (₦) <span>*</span></p>
-              <input
-                id="current-salary"
-                name="current_salary"
-                type="number"
-                min="0"
-                step="0.01"
-                inputmode="decimal"
-                placeholder="Enter amount in naira"
-            /></label>
+                type="url"
+                maxlength="500"
+                placeholder="https://instagram.com/yourusername"
+              />
+            </label>
+
           </div>
+
           <p class="privacy-note">
             Please provide accurate information. Your details will be used for
             the purposes of this survey.
           </p>
+
           <div
             id="form-message"
             class="message"
             role="status"
             aria-live="polite"
           ></div>
+
           <button
             class="button button-primary submit-button"
             id="submit-button"
@@ -163,65 +362,76 @@
             Submit response <span aria-hidden="true">→</span>
           </button>
         </form>
+
         <footer class="page-footer">
-          <span>© <span id="current-year"></span> Nigerian Career Survey</span
-          ><span>Thank you for contributing.</span>
+          <span>
+            © <span id="current-year"></span> Nigerian Career Survey
+          </span>
+          <span>Thank you for contributing.</span>
         </footer>
       </section>
+
       <aside class="visual-panel" aria-label="Survey introduction">
         <div class="visual-orbit orbit-one"></div>
         <div class="visual-orbit orbit-two"></div>
+
         <div class="visual-content">
           <span class="visual-kicker">CAREER. PEOPLE. POSSIBILITY.</span>
-          <h2>Every career story adds a piece to the bigger picture.</h2>
+
+          <h2>
+            Every career story adds a piece to the bigger picture.
+          </h2>
+
           <p>
             Help build a clearer picture of employment, opportunity and
             professional growth in Nigeria.
           </p>
+
           <div class="visual-stat">
-            <strong>01</strong
-            ><span>One response can contribute to a wider understanding.</span>
+            <strong>01</strong>
+            <span>One response can contribute to a wider understanding.</span>
           </div>
         </div>
+
         <div class="visual-bottom">
           NIGERIAN CAREER SURVEY <span>•</span> REGISTRATION
         </div>
       </aside>
     </main>
 
-
+    <!-- Success modal -->
     <div class="success-modal" id="success-modal" aria-hidden="true">
-  <div class="modal-overlay"></div>
+      <div class="modal-overlay"></div>
 
-  <div
-    class="success-modal-content"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="success-title"
-  >
-    <div class="success-icon">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path
-          d="M5 12.5L10 17L19 7"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <div
+        class="success-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="success-title"
+      >
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 12.5L10 17L19 7"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h2 id="success-title">Response submitted!</h2>
+
+        <p>
+          Your response has been successfully recorded.
+          Thank you for contributing to the Nigerian Career Survey.
+        </p>
+
+        <button type="button" class="button button-primary" id="close-modal">
+          Continue
+        </button>
+      </div>
     </div>
-
-    <h2 id="success-title">Response submitted!</h2>
-
-    <p>
-      Your response has been successfully recorded.
-      Thank you for contributing to the Nigerian Career Survey.
-    </p>
-
-    <button type="button" class="button button-primary" id="close-modal">
-      Continue
-    </button>
-  </div>
-</div>
   </body>
 </html>

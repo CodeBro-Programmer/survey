@@ -1,27 +1,135 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Survey responses | Nigerian Career Survey</title>
+
   <link rel="stylesheet" href="../css/styles.css">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
   <script src="../js/config.js" defer></script>
   <script src="../js/admin-dashboard.js" defer></script>
 </head>
+
 <body class="dashboard-page">
-  <header class="dashboard-header"><a class="brand" href="../index.html"><span class="brand-mark">NCS</span><span>Nigerian Career Survey</span></a><div class="header-actions"><span id="admin-email-label" class="admin-email-label"></span><button class="button button-outline button-small" id="logout-button" type="button">Sign out</button></div></header>
+
+  <header class="dashboard-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">NCS</span>
+      <span>Nigerian Career Survey</span>
+    </a>
+
+    <div class="header-actions">
+      <span id="admin-email-label" class="admin-email-label"></span>
+
+      <button class="button button-outline button-small" id="logout-button" type="button">
+        Sign out
+      </button>
+    </div>
+  </header>
+
   <main class="dashboard-shell">
-    <section class="dashboard-heading"><div><p class="eyebrow">SURVEY ADMINISTRATION</p><h1>Registration responses</h1><p class="muted-copy">Review and export the records submitted through the public survey form.</p></div><button class="button button-primary" id="export-pdf-button" type="button">Download PDF <span aria-hidden="true">↓</span></button></section>
-    <section class="summary-grid" aria-label="Survey summary"><article class="summary-card"><span>Total responses</span><strong id="total-count">—</strong></article><article class="summary-card"><span>Employed</span><strong id="employed-count">—</strong></article><article class="summary-card"><span>Unemployed</span><strong id="unemployed-count">—</strong></article></section>
-    <section class="records-panel"><div class="records-toolbar"><div><h2>All submissions</h2><p id="records-caption" class="muted-copy">Loading records…</p></div><div class="toolbar-controls"><input id="search-input" class="search-input" type="search" placeholder="Search name, email or occupation" aria-label="Search records"><button class="button button-outline button-small" id="refresh-button" type="button">Refresh</button></div></div>
-      <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
-      <div class="table-wrap"><table class="records-table"><thead><tr><th>Name</th><th>Email</th><th>Gender</th><th>Age</th><th>Region</th><th>Marital status</th><th>Occupation</th><th>Employment</th><th>Monthly salary</th><th>Social media</th><th>Date submitted</th></tr></thead><tbody id="records-body"><tr><td colspan="11" class="empty-state">Loading records…</td></tr></tbody></table></div>
-      <div class="mobile-records" id="mobile-records"></div>
+
+    <section class="dashboard-heading">
+      <div>
+        <p class="eyebrow">SURVEY ADMINISTRATION</p>
+        <h1>Registration responses</h1>
+        <p class="muted-copy">
+          Review and export the records submitted through the public survey form.
+        </p>
+      </div>
+
+      <button class="button button-primary" id="export-pdf-button" type="button">
+        Download PDF <span aria-hidden="true">↓</span>
+      </button>
     </section>
-    <p class="dashboard-note">Keep exported survey records secure. They may contain personal information.</p>
+
+    <section class="summary-grid" aria-label="Survey summary">
+
+      <article class="summary-card">
+        <span>Total responses</span>
+        <strong id="total-count">—</strong>
+      </article>
+
+      <article class="summary-card">
+        <span>Female respondents</span>
+        <strong id="female-count">—</strong>
+      </article>
+
+      <article class="summary-card">
+        <span>Male respondents</span>
+        <strong id="male-count">—</strong>
+      </article>
+
+    </section>
+
+    <section class="records-panel">
+
+      <div class="records-toolbar">
+        <div>
+          <h2>All submissions</h2>
+          <p id="records-caption" class="muted-copy">Loading records…</p>
+        </div>
+
+        <div class="toolbar-controls">
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search name, email or occupation"
+            aria-label="Search records"
+          >
+
+          <button class="button button-outline button-small" id="refresh-button" type="button">
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
+
+      <div class="table-wrap">
+        <table class="records-table">
+
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Gender</th>
+              <th>Age</th>
+              <th>State</th>
+              <th>Occupation</th>
+              <th>Monthly income range</th>
+              <th>Topics of interest</th>
+              <th>Social media</th>
+              <th>Date submitted</th>
+            </tr>
+          </thead>
+
+          <tbody id="records-body">
+            <tr>
+              <td colspan="10" class="empty-state">Loading records…</td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+      <div class="mobile-records" id="mobile-records"></div>
+
+    </section>
+
+    <p class="dashboard-note">
+      Keep exported survey records secure. They may contain personal information.
+    </p>
+
   </main>
+
 </body>
 </html>
+
+
